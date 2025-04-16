@@ -1,0 +1,135 @@
+.nav {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  z-index: 50;
+}
+
+.container {
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  margin: 0 auto;
+}
+
+
+.dark .container {
+  background-color: rgba(35, 57, 49, 0.2);
+}
+
+.desktopMenu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navLinks {
+  display: flex;
+  gap: 2rem;
+  position: relative;
+}
+
+.navLink {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  padding: 0.5rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.navLink:hover {
+  opacity: 0.7;
+}
+
+.active {
+  font-weight: bold;
+}
+
+.pill {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2.5rem;
+  background-color: rgba(45, 72, 64, 0.15);
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  z-index: 0;
+}
+
+
+.dark .pill {
+  background-color: rgba(35, 57, 49, 0.6);
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  border-left: 1px solid rgba(156, 163, 175, 0.2);
+  padding-left: 2rem;
+}
+
+.button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark .button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    margin: 0 auto;
+  }
+
+  .desktopMenu {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .navLinks {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .navLink {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .pill {
+    height: 2rem;
+  }
+
+  .controls {
+    padding-left: 0;
+    border-left: none;
+    gap: 0.5rem;
+  }
+
+  .button {
+    padding: 0.4rem;
+  }
+
+  .controls {
+    display: none;
+  }
+}

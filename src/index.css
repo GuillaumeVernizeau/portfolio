@@ -1,0 +1,49 @@
+:root {
+  --color-bg-light: #ECE7E1;
+  --color-bg-dark: #233931;
+  --color-text-light: #1a1a1a;
+  --color-text-dark: #ffffff;
+  --color-accent: #2d4840;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.2) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  transition: background-image 0.3s ease;
+}
+
+.dark body::before {
+  background-image: radial-gradient(circle, rgba(141, 193, 171, 0.2) 1px, transparent 1px);
+}
+
+.dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+.light {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
+}
+
+/* Add transitions to all elements that might change with theme */
+*, *::before, *::after {
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}

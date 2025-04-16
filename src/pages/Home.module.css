@@ -1,0 +1,53 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .content {
+    text-align: center;
+  }
+  
+  .title {
+    font-size: 2.25rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+  
+  .subtitle {
+    font-size: 1.5rem;
+    color: var(--color-text-light);
+    opacity: 0.8;
+    margin-bottom: 2rem;
+  }
+  
+  .dark .subtitle {
+    color: var(--color-text-dark);
+  }
+  
+  .socialLinks {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  
+  .socialLink {
+    color: inherit;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  
+  .socialLink:hover {
+    opacity: 1;
+  }
+  
+  @media (min-width: 768px) {
+    .title {
+      font-size: 3.75rem;
+    }
+  
+    .subtitle {
+      font-size: 1.875rem;
+    }
+  }
