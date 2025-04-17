@@ -16,20 +16,20 @@ export const translations = {
       fr: 'Contact'
     },
     'home.title': {
-      en: "Hi, I'm [Your Name]",
-      fr: 'Bonjour, je suis [Votre Nom]'
+      en: "Hi, I'm Guillaume Vernizeau",
+      fr: 'Bonjour, je suis Guillaume Vernizeau'
     },
     'home.subtitle': {
       en: 'Full Stack Developer',
       fr: 'Développeur Full Stack'
     },
     'about.title': {
-      en: 'About Me',
-      fr: 'À propos de moi'
+      en: 'About Me.',
+      fr: 'À propos de moi.'
     },
     'work.title': {
-      en: 'My Work',
-      fr: 'Mes Projets'
+      en: 'My Work.',
+      fr: 'Mes Projets.'
     },
     'contact.title': {
       en: 'Get in Touch',

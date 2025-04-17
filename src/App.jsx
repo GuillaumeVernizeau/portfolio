@@ -14,7 +14,8 @@ function App() {
       <ThemeProvider>
         <Router>
           <div>
-            <div className="dot-background"></div>
+            <div className="blob"></div>
+            <div className="blob"></div>
             <Navbar />
             <Routes>
               <Route path="/" element={<Home />} />
