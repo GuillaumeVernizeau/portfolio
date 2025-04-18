@@ -8,7 +8,7 @@
 }
 
 .container {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(8px);
   border-radius: 9999px;
   padding: 0.75rem 1.5rem;
@@ -17,9 +17,8 @@
   margin: 0 auto;
 }
 
-
-:global(.dark) .container {
-  background-color: rgba(255, 255, 255, 0.1);
+.dark .container {
+  background-color: rgba(35, 57, 49, 0.2);
 }
 
 .desktopMenu {
@@ -35,7 +34,7 @@
 }
 
 .navLink {
-  color: inherit;
+  color: var(--color-text);
   text-decoration: none;
   transition: opacity 0.2s;
   padding: 0.5rem 1rem;
@@ -56,15 +55,14 @@
   top: 50%;
   transform: translateY(-50%);
   height: 2.5rem;
-  background-color: rgba(45, 72, 64, 0.15);
+  background-color: var(--color-pill-bg-light);
   border-radius: 9999px;
   transition: all 0.3s ease;
   z-index: 0;
 }
 
-
 .dark .pill {
-  background-color: rgba(35, 57, 49, 0.6);
+  background-color: var(--color-pill-bg-dark);
 }
 
 .controls {
@@ -81,18 +79,23 @@
   padding: 0.5rem;
   border-radius: 9999px;
   transition: background-color 0.2s;
+  color: var(--color-text);
 }
 
 .button:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--color-pill-bg-light);
 }
 
 .dark .button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--color-pill-bg-dark);
+}
+
+.languageLabel {
+  font-weight: 500;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 768px) {
-
   .nav {
     width: calc(100% - 2rem);
   }
@@ -131,7 +134,7 @@
     padding: 0.4rem;
   }
 
-  .controls {
+  /* .controls {
     display: none;
-  }
+  } */
 }

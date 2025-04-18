@@ -72,7 +72,7 @@ const Navbar = () => {
             >
               {translations["nav.work"][language]}
             </NavLink>
-            <NavLink
+            {/* <NavLink
               ref={storeRef("/contact")}
               to="/contact"
               className={({ isActive }) =>
@@ -80,7 +80,7 @@ const Navbar = () => {
               }
             >
               {translations["nav.contact"][language]}
-            </NavLink>
+            </NavLink> */}
           </div>
           <div className={styles.controls}>
             <button

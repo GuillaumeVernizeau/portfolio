@@ -16,7 +16,7 @@ const Home = () => {
           {translations['home.title'][language]}
         </h1>
         <p className={styles.subtitle}>
-          {translations['home.subtitle'][language]}
+          <span className={styles.highlight}>{translations['home.subtitle'][language]}</span>
         </p>
         <div className={styles.socialLinks}>
           <a
