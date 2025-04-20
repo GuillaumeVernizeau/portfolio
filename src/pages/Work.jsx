@@ -74,7 +74,7 @@ const Work = () => {
           ? "Trip Planer is a full-stack web application built with React and Go. It allows users to generate optimized routes between various places within or across French cities—such as bars, museums, and hotels. The app provides detailed directions, estimated travel times, and integrates map-based navigation to streamline trip organization. Ideal for tourists or locals planning their day efficiently."
           : "Trip Planer est une application web full-stack développée avec React et Go. Elle permet aux utilisateurs de générer des itinéraires optimisés entre différents lieux dans ou entre les villes françaises — comme des bars, musées ou hôtels. L'application fournit des directions détaillées, les temps de trajet estimés, et intègre une navigation cartographique pour faciliter l'organisation de son voyage. Idéale pour les touristes ou les locaux souhaitant planifier leur journée efficacement.",
       images: [TripPlaner1, TripPlaner2, TripPlaner3, TripPlaner4],
-      link: "https://github.com/yourusername/project2", // à mettre à jour
+      link: "https://github.com/GuillaumeVernizeau/TripPlaner",
       technologies: [
         "React",
         "JavaScript",
@@ -141,7 +141,7 @@ const Work = () => {
           ? "This AI project implements both brute-force and Q-learning algorithms to solve the Taxi problem from the OpenAI Gymnasium environment. The goal is to train an agent to efficiently pick up a passenger and drop them off at the correct destination on a grid-based map. The Q-learning approach enables the agent to learn optimal strategies through reinforcement learning by maximizing cumulative rewards over time."
           : "Ce projet d’IA implémente des algorithmes de force brute et de Q-learning pour résoudre le problème du taxi dans l’environnement Gymnasium d’OpenAI. L’objectif est d’entraîner un agent à récupérer un passager et le déposer efficacement à sa destination sur une carte en grille. Le Q-learning permet à l’agent d’apprendre des stratégies optimales via l’apprentissage par renforcement, en maximisant les récompenses cumulées au fil du temps.",
       images: [taxi1],
-      link: "https://github.com/yourusername/project2", // à mettre à jour
+      link: "https://github.com/GuillaumeVernizeau/taxi", // à mettre à jour
       technologies: ["Python", "Gymnasium", "Q-learning", "NumPy"],
     },
     {

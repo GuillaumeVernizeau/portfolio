@@ -138,3 +138,10 @@
     display: none;
   } */
 }
+
+@media (max-width: 411px) {
+  .nav {
+    width: calc(100%);
+    padding: 1rem 0rem;
+  }
+}

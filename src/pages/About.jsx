@@ -7,6 +7,7 @@ import czamLogo from "../assets/cezam_logo.jpg";
 import healthmovLogo from "../assets/healthmov_logo.jpg";
 import fractalLogo from "../assets/fractal_systems_logo.jpg";
 import { ChevronDown, Github, Linkedin, Mail, Download } from "lucide-react";
+import PP from "../assets/PP/pp.jpg";
 
 const timelineData = [
   {
@@ -24,15 +25,21 @@ const timelineData = [
       en: "Bordeaux, Nouvelle-Aquitaine, France · On-site",
       fr: "Bordeaux, Nouvelle-Aquitaine, France · Sur site",
     },
+    description: {
+      en: "Full-stack + AI apprenticeship: built an internal web app to manage housing loan applications.",
+      fr: "Alternance full-stack + IA : création d'une application interne pour le traitement des dossiers clients liés à des prêts immobiliers.",
+    },
     skills: [
-      "Python",
       "React.js",
-      "TypeScript",
+      "Flask",
+      "Python",
       "Node.js",
-      "Express",
-      "SQL",
+      "TypeScript",
+      "JavaScript",
+      "OpenCV",
       "Git",
       "Docker",
+      "OCR",
     ],
   },
   {
@@ -133,7 +140,7 @@ const About = () => {
         <div className={styles.grid}>
           <div>
             <img
-              src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba"
+              src={PP}
               alt="Profile"
               className={styles.image}
             />
@@ -163,13 +170,10 @@ const About = () => {
                 <Linkedin size={20} />
                 <span>LinkedIn</span>
               </a>
-              <a
-                href="mailto:guillaume.vernizeau@gmail.com"
-                className={styles.socialLink}
-              >
+              <div className={styles.socialLink}>
                 <Mail size={20} />
-                <span>Email</span>
-              </a>
+                <span>your.email@example.com</span>
+              </div>
             </div>
             <div className={styles.cvLinks}>
               <a

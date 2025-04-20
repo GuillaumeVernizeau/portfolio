@@ -27,6 +27,8 @@
   width: 100%;
   height: 400px;
   object-fit: cover;
+  object-position: center 25%; /* pour remonter un peu l’image */
+  transform: scale(1.05); /* pour dézoomer légèrement l’image */
   border-radius: 1rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -85,7 +87,7 @@
   background-color: var(--color-pill-bg-dark);
 }
 
-.socialLink:hover, .cvLink:hover {
+a.socialLink:hover, .cvLink:hover {
   transform: translateY(-2px);
   opacity: 0.8;
 }
@@ -307,9 +309,17 @@
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .experienceGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
   .timelineItem {
     flex-direction: column;
   }
@@ -329,5 +339,19 @@
 
   .knowMoreSection span {
     font-size: 1.25rem;
+  }
+
+  .links, .cvLinks {
+    flex-wrap: wrap;
+  }
+
+  .socialLink, .cvLink {
+    flex: 1;
+    min-width: 140px;
+    justify-content: center;
+  }
+
+  .personalSection.show {
+    padding-bottom: 3rem;
   }
 }
