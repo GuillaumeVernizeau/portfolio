@@ -172,7 +172,7 @@ const About = () => {
               </a>
               <div className={styles.socialLink}>
                 <Mail size={20} />
-                <span>your.email@example.com</span>
+                <span>guillaume.vernizeau@gmail.com</span>
               </div>
             </div>
             <div className={styles.cvLinks}>
