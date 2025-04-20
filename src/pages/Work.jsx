@@ -48,29 +48,39 @@ const Work = () => {
       title: language === "en" ? "Untitled God Game" : "Untitled God Game",
       description:
         language === "en"
-          ? "An immersive AR/VR god game for Meta Quest 3, where users shape a living world"
-          : "Un jeu divin en AR/VR immersif pour la Meta Quest 3, où les utilisateurs façonnent un monde vivant",
+          ? "An immersive AR/VR god game for Meta Quest 3"
+          : "Un jeu divin en AR/VR immersif pour la Meta Quest 3",
       longDescription:
         language === "en"
           ? "Built for the Meta Quest 3 using Unity, this AR/VR experience allows players to create and modify a procedurally generated world in augmented reality. Users can sculpt the terrain, add creatures, and observe how the ecosystem evolves over time. The experience blends immersive interaction with AI-driven behavior to simulate a dynamic and responsive environment."
           : "Développée pour la Meta Quest 3 avec Unity, cette expérience AR/VR permet aux joueurs de créer et modifier un monde généré procéduralement en réalité augmentée. Les utilisateurs peuvent façonner le terrain, ajouter des créatures et observer l’évolution de l’écosystème dans le temps. L’expérience combine une interaction immersive avec des comportements pilotés par IA pour simuler un environnement vivant et réactif.",
       images: [img1, img2, img3, img4],
       link: "https://sidequestvr.com/app/41194/untitled-god-game",
-      technologies: ["Unity", "C#", "Meta Quest 3", "Procedural Generation", "AI"],
+      technologies: [
+        "Unity",
+        "Meta Quest 3",
+        "Procedural Generation",
+        "AI",
+      ],
     },
     {
       title: language === "en" ? "Trip Planer" : "Trip Planer",
       description:
         language === "en"
-          ? "A smart trip planning app for French cities, helping users map out custom routes across points of interest"
-          : "Une application intelligente de planification de voyage dans les villes françaises, permettant aux utilisateurs de créer des itinéraires personnalisés entre différents points d’intérêt",
+          ? "A smart trip planning app for French cities"
+          : "Une application intelligente de planification de voyage",
       longDescription:
         language === "en"
           ? "Trip Planer is a full-stack web application built with React and Go. It allows users to generate optimized routes between various places within or across French cities—such as bars, museums, and hotels. The app provides detailed directions, estimated travel times, and integrates map-based navigation to streamline trip organization. Ideal for tourists or locals planning their day efficiently."
           : "Trip Planer est une application web full-stack développée avec React et Go. Elle permet aux utilisateurs de générer des itinéraires optimisés entre différents lieux dans ou entre les villes françaises — comme des bars, musées ou hôtels. L'application fournit des directions détaillées, les temps de trajet estimés, et intègre une navigation cartographique pour faciliter l'organisation de son voyage. Idéale pour les touristes ou les locaux souhaitant planifier leur journée efficacement.",
       images: [TripPlaner1, TripPlaner2, TripPlaner3, TripPlaner4],
       link: "https://github.com/yourusername/project2", // à mettre à jour
-      technologies: ["React", "JavaScript", "Go", "OpenStreetMap API", "Leaflet.js"],
+      technologies: [
+        "React",
+        "JavaScript",
+        "Go",
+        "Leaflet.js",
+      ],
     },
     {
       title: language === "en" ? "Pushup Counter" : "Pushup Counter",
@@ -98,10 +108,16 @@ const Work = () => {
           : "Il s'agit de mon tout premier projet avec la stack MERN, réalisé en une semaine. Ce tableau de bord dynamique affiche des données en temps réel issues de plusieurs APIs publiques. On y retrouve les taux de change actuels, la météo d'une ville choisie, ainsi que des informations sur des vidéos YouTube populaires. L’interface est construite avec React, le backend en Express et Node.js, et MongoDB est utilisé pour stocker les préférences utilisateur et la configuration des APIs.",
       images: [dashboard3, dashboard1, dashboard2],
       link: "https://github.com/GuillaumeVernizeau/Dashboard",
-      technologies: ["MongoDB", "Express", "React", "Node.js", "JavaScript", "REST APIs"],
+      technologies: [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+      ],
     },
     {
-      title: language === "en" ? "SouPourTous (Soup for Everyone)" : "SouPourTous",
+      title:
+        language === "en" ? "SouPourTous (Soup for Everyone)" : "SouPourTous",
       description:
         language === "en"
           ? "A React Native mobile app MVP for an automated locker system distributing food donations"
@@ -113,7 +129,7 @@ const Work = () => {
       images: [soup2, soup1, soup3, soup4],
       link: "https://github.com/GuillaumeVernizeau/MVP-EIP_public/tree/main",
       technologies: ["React Native", "JavaScript"],
-    },    
+    },
     {
       title: language === "en" ? "Taxi" : "Taxi",
       description:
@@ -141,8 +157,7 @@ const Work = () => {
       images: [portfolio1],
       link: "https://github.com/yourusername/portfolio", // à mettre à jour
       technologies: ["React", "HTML", "CSS", "JavaScript"],
-    }
-    
+    },
   ];
 
   const handleNextImage = () => {
@@ -208,6 +223,12 @@ const Work = () => {
 
               <div className={styles.modalContent}>
                 <div className={styles.imageSlider}>
+                  <img
+                    src={selectedProject.images[currentImageIndex]}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.bgImage}
+                  />
                   <img
                     src={selectedProject.images[currentImageIndex]}
                     alt={selectedProject.title}

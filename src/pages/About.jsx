@@ -17,8 +17,8 @@ const timelineData = [
       fr: "Cézam · Contrat en alternance",
     },
     period: {
-      en: "Sept 2023 - Present · 1y 8m",
-      fr: "sept. 2023 - aujourd'hui · 1 an 8 mois",
+      en: "Sept 2023 - Present",
+      fr: "sept. 2023 - aujourd'hui",
     },
     location: {
       en: "Bordeaux, Nouvelle-Aquitaine, France · On-site",
@@ -146,7 +146,7 @@ const About = () => {
             </p>
             <div className={styles.links}>
               <a
-                href="https://github.com/yourusername"
+                href="https://github.com/GuillaumeVernizeau"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
@@ -155,7 +155,7 @@ const About = () => {
                 <span>GitHub</span>
               </a>
               <a
-                href="https://linkedin.com/in/yourusername"
+                href="https://www.linkedin.com/in/guillaume-vernizeau/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
@@ -164,7 +164,7 @@ const About = () => {
                 <span>LinkedIn</span>
               </a>
               <a
-                href="mailto:your.email@example.com"
+                href="mailto:guillaume.vernizeau@gmail.com"
                 className={styles.socialLink}
               >
                 <Mail size={20} />
