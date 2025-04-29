@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
@@ -12,20 +12,20 @@ function App() {
   return (
     <LanguageProvider>
       <ThemeProvider>
-        <Router>
-          <div>
-            <div className="blob"></div>
-            <div className="blob"></div>
-            <Navbar />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/portfolio" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/work" element={<Work />} />
-              <Route path="/contact" element={<Contact />} />
-            </Routes>
-          </div>
-        </Router>
+        {/* ① On précise le préfixe commun */}
+        <BrowserRouter basename="/portfolio">
+          <div className="blob"></div>
+          <div className="blob"></div>
+          <Navbar />
+
+          {/* ② Les routes redeviennent « propres » */}
+          <Routes>
+            <Route path="/"        element={<Home />}   />
+            <Route path="/about"   element={<About />}  />
+            <Route path="/work"    element={<Work />}   />
+            {/* <Route path="/contact" element={<Contact />} /> */}
+          </Routes>
+        </BrowserRouter>
       </ThemeProvider>
     </LanguageProvider>
   );
