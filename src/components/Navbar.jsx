@@ -1,106 +1,62 @@
-import React, { useState, useRef, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import { Moon, Sun, Languages } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Moon, Sun } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
-import { translations } from "../translations";
 import styles from "./Navbar.module.css";
 
 const Navbar = () => {
   const { language, setLanguage } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
-  const [pillStyle, setPillStyle] = useState({});
-  const navLinksRef = useRef({});
-  const location = useLocation();
+  const [activeSection, setActiveSection] = useState('about');
+
+  const sections = [
+    { id: 'about', label: { en: 'About', fr: 'À propos' } },
+    { id: 'projects', label: { en: 'Projects', fr: 'Projets' } },
+    { id: 'experience', label: { en: 'Experience', fr: 'Expérience' } },
+  ];
 
   useEffect(() => {
-    const updatePillPosition = () => {
-      const currentPath = location.pathname;
-      const activeLink = navLinksRef.current[currentPath];
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + window.innerHeight / 3;
 
-      if (activeLink) {
-        setPillStyle({
-          width: `${activeLink.offsetWidth}px`,
-          transform: `translateX(${activeLink.offsetLeft}px) translateY(-50%)`,
-          opacity: 1,
-        });
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const element = document.getElementById(sections[i].id);
+        if (element && element.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i].id);
+          break;
+        }
       }
     };
 
-    updatePillPosition();
-    window.addEventListener("resize", updatePillPosition);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-    return () => window.removeEventListener("resize", updatePillPosition);
-  }, [location, language]);
-
-  const storeRef = (path) => (el) => {
-    if (el) {
-      navLinksRef.current[path] = el;
-    }
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <nav className={styles.nav}>
-      <div className={`${styles.container} ${isDark ? styles.dark : ""}`}>
-        <div className={styles.desktopMenu}>
-          <div className={styles.navLinks}>
-            <div className={styles.pill} style={pillStyle} />
-            <NavLink
-              ref={storeRef("/")}
-              to="/"
-              className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.active : ""}`
-              }
-            >
-              {translations["nav.home"][language]}
-            </NavLink>
-            <NavLink
-              ref={storeRef("/about")}
-              to="/about"
-              className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.active : ""}`
-              }
-            >
-              {translations["nav.about"][language]}
-            </NavLink>
-            <NavLink
-              ref={storeRef("/work")}
-              to="/work"
-              className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.active : ""}`
-              }
-            >
-              {translations["nav.work"][language]}
-            </NavLink>
-            {/* <NavLink
-              ref={storeRef("/contact")}
-              to="/contact"
-              className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.active : ""}`
-              }
-            >
-              {translations["nav.contact"][language]}
-            </NavLink> */}
-          </div>
-          <div className={styles.controls}>
-            <button
-              onClick={() => setLanguage(language === "en" ? "fr" : "en")}
-              className={styles.button}
-              aria-label="Toggle language"
-            >
-              <span className={styles.languageLabel}>
-                {language.toUpperCase()}
-              </span>
-            </button>
-            <button
-              onClick={toggleTheme}
-              className={styles.button}
-              aria-label="Toggle theme"
-            >
-              {isDark ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-          </div>
-        </div>
+    <nav className={`${styles.nav} ${isDark ? styles.dark : ''}`}>
+      <div className={styles.links}>
+        {sections.map(({ id, label }) => (
+          <button
+            key={id}
+            onClick={() => scrollToSection(id)}
+            className={`${styles.link} ${activeSection === id ? styles.active : ''}`}
+          >
+            {label[language]}
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.controls}>
+        <button onClick={() => setLanguage(language === "en" ? "fr" : "en")} className={styles.control}>
+          {language.toUpperCase()}
+        </button>
+        <button onClick={toggleTheme} className={styles.control}>
+          {isDark ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
       </div>
     </nav>
   );
