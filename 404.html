@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>Redirect…</title></head>
+<body>
+  <script>
+    /* Enregistre le chemin demandé (/about, /work…) */
+    sessionStorage.redirect = location.pathname + location.search + location.hash;
+    /* Redirige vers l’index du sous-répertoire */
+    location.replace("/portfolio/");
+  </script>
+</body>
+</html>
